@@ -30,8 +30,7 @@ class ReviewService {
         const isCompleted =
           order.paymentStatus === "SUCCESS" ||
           order.orderStatus === "CONFIRMED" ||
-          order.orderStatus === "DELIVERED" ||
-          order.orderStatus === "READY_FOR_PAYMENT";
+          order.orderStatus === "DELIVERED";
         if (!isCompleted) return false;
 
         return order.items?.some(
@@ -135,7 +134,7 @@ class ReviewService {
     }
 
     if (String(review.userId) !== String(userId) && userRole !== "admin") {
-      throw new Error("Unauthorized: You can only delete your own reviews");
+      throw new Error("Forbidden: You can only delete your own reviews");
     }
 
     const productId = review.productId;
